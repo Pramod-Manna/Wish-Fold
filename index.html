@@ -18,6 +18,7 @@
       <a href="#story">The little story</a>
       <a href="#moments">Find your moment</a>
       <a href="#maker">Card maker</a>
+      <a href="#videoStudio">Video studio</a>
     </nav>
     <a class="header-cta" href="#maker">Make a card <span>↗</span></a>
   </header>
@@ -255,7 +256,7 @@
             <button class="quiet-button" id="copyLink">Copy preview link ↗</button>
             <button class="download-button" id="downloadCard"><span>Download MP4 card</span><b>↓</b></button>
           </div>
-          <button class="video-studio-launch" id="openVideoStudio" type="button"><span class="video-studio-icon">✦</span><span><b>Make a photo celebration video</b><small>Arrange photos, wishes, and stickers in your own layout</small></span><i>↗</i></button>
+          <a class="video-studio-launch" id="openVideoStudio" href="#videoStudio"><span class="video-studio-icon">✦</span><span><b>Make a photo celebration video</b><small>Arrange photos, wishes, and stickers in your own layout</small></span><i>↓</i></a>
           <p class="photo-privacy">Your photo stays in this browser. It isn’t uploaded.</p>
         </section>
 
@@ -286,21 +287,9 @@
       </div>
     </section>
 
-    <section class="scroll-chapter finale-chapter" data-scroll-panel="finale">
-      <div class="chapter-pin">
-      <section class="finale chapter-section reveal chapter-content">
-      <p class="eyebrow light"><span></span> THE END · OR THE BEGINNING</p>
-      <h2>Send a little<br><em>something good.</em></h2>
-      <a class="pill-button light-button" href="#maker">Make a card <span>↑</span></a>
-      <p class="finale-foot">Wishfold · for all the people who make your days.</p>
-      <details class="creator-credit"><summary>Built by Pramod Manna</summary><p><b>Founder of Yantra Labs</b> and student at Amrita Vishwa Vidyapeetham.</p></details>
-      </section>
-      </div>
-    </section>
-  </main>
-  <dialog class="video-studio" id="videoStudio" aria-labelledby="videoStudioTitle">
+  <section class="video-studio" id="videoStudio" aria-labelledby="videoStudioTitle">
     <div class="video-studio-shell">
-      <header class="video-studio-header"><button class="video-back-button" id="closeVideoStudio" type="button">← Back to card maker</button><div><span class="video-studio-kicker">A LITTLE FILM, JUST FOR THEM</span><h2 id="videoStudioTitle">Make a celebration video</h2></div><button class="video-studio-download" id="downloadVideo" type="button"><span id="downloadVideoLabel">Download MP4</span><b>↓</b></button></header>
+      <header class="video-studio-header"><a class="video-back-button" href="#maker">↑ Card maker</a><div><span class="video-studio-kicker">A LITTLE FILM, JUST FOR THEM</span><h2 id="videoStudioTitle">Make a celebration video</h2></div><button class="video-studio-download" id="downloadVideo" type="button"><span id="downloadVideoLabel">Download MP4</span><b>↓</b></button></header>
       <div class="video-studio-layout">
         <aside class="video-studio-controls" aria-label="Celebration video settings">
           <section class="video-control-group"><h3>01 · Your photos</h3><label class="video-photo-upload" for="videoPhotosInput"><b>＋ Add up to 6 photos</b><small>JPG, PNG, or WebP · only on this device</small></label><input type="file" id="videoPhotosInput" accept="image/jpeg,image/png,image/webp" multiple hidden><div class="video-photo-thumbs" id="videoPhotoThumbs"></div><small class="video-control-hint">Drag the photo and wish panels in the preview to arrange them. Drag a corner to resize.</small></section>
@@ -315,7 +304,22 @@
         </div><div class="video-preview-note">Preview shows your composition. The downloaded video adds gentle photo transitions, falling glitter confetti, and a soft pop-in for your wish.</div></section>
       </div>
     </div>
-  </dialog>
+  </section>
+
+    <section class="scroll-chapter finale-chapter" data-scroll-panel="finale">
+      <div class="chapter-pin">
+      <section class="finale chapter-section reveal chapter-content">
+      <p class="eyebrow light"><span></span> THE END · OR THE BEGINNING</p>
+      <h2>Send a little<br><em>something good.</em></h2>
+      <a class="pill-button light-button" href="#maker">Make a card <span>↑</span></a>
+      <p class="finale-foot">Wishfold · for all the people who make your days.</p>
+      <details class="creator-credit"><summary>Built by Pramod Manna</summary><p><b>Founder of Yantra Labs</b> and student at Amrita Vishwa Vidyapeetham.</p></details>
+      </section>
+      </div>
+    </section>
+  </main>
+
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </body>
 </html>
+

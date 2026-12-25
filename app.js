@@ -207,6 +207,21 @@
     updateChapters();
   };
   const chapterPanels=$$('[data-scroll-panel]').map(section=>({section,pin:$('.chapter-pin',section),content:$('.chapter-content',section)}));
+  const videoStudio=$('#videoStudio');
+  function updateVideoStudioMotion(){
+    if(!videoStudio)return;
+    const top=videoStudio.getBoundingClientRect().top,viewport=innerHeight;
+    const reveal=(start,end)=>ease((viewport*start-top)/(viewport*(start-end)));
+    const heading=reveal(.96,.68),preview=reveal(.91,.48),controls=reveal(.86,.38);
+    videoStudio.style.setProperty('--studio-heading',heading.toFixed(3));
+    videoStudio.style.setProperty('--studio-preview',preview.toFixed(3));
+    videoStudio.style.setProperty('--studio-controls',controls.toFixed(3));
+    $$('.video-control-group',videoStudio).forEach((group,i)=>{
+      const groupTop=top+group.offsetTop;
+      const amount=ease((viewport*(.9-i*.025)-groupTop)/(viewport*.38));
+      group.style.setProperty('--group-reveal',amount.toFixed(3));
+    });
+  }
   let makerPieces=[],pieceBases=[],flightTrails=[],makerMeasured=false;
   const initMakerPieces=()=>{
     makerPieces=$$('.maker-chapter [data-maker-piece]');
@@ -229,6 +244,7 @@
   };
   
   function updateChapters(){
+    updateVideoStudioMotion();
     chapterPanels.forEach(({section,pin,content})=>{
       const travel=Math.max(1,section.offsetHeight-pin.offsetHeight),progress=clamp((scrollY-section.offsetTop)/travel);
       section.style.setProperty('--scroll-progress',progress.toFixed(3));
@@ -449,7 +465,7 @@
       toast(error?.message||'The MP4 could not be created. Please try again in a supported browser.');
     }finally{btn.disabled=false;label.textContent=style==='celebration'?'Download video MP4':'Download MP4 card';}
   }
-  $('#downloadCard').addEventListener('click',downloadAnimation);
+  $('#downloadCard').addEventListener('click',()=>downloadAnimation());
   $('#downloadVideo').addEventListener('click',()=>downloadAnimation('celebration',$('#downloadVideo')));
   function updateVideoLayout(){
     [['videoLayoutPhoto',videoConfig.photo],['videoLayoutWish',videoConfig.wish]].forEach(([id,box])=>{const el=$('#'+id);el.style.left=box.x+'%';el.style.top=box.y+'%';el.style.width=box.w+'%';el.style.height=box.h+'%';});
@@ -475,12 +491,9 @@
   makeVideoObjectMovable($('#videoLayoutPhoto'),videoConfig.photo);makeVideoObjectMovable($('#videoLayoutWish'),videoConfig.wish);makeVideoObjectResizable($('#videoLayoutPhoto .video-object-resize'),$('#videoLayoutPhoto'),videoConfig.photo);makeVideoObjectResizable($('#videoLayoutWish .video-object-resize'),$('#videoLayoutWish'),videoConfig.wish);
   function makeVideoStickerDraggable(element,sticker){element.addEventListener('pointerdown',event=>{if(event.target.closest('button'))return;event.preventDefault();element.setPointerCapture(event.pointerId);const rect=$('#videoStudioStage').getBoundingClientRect(),sx=event.clientX,sy=event.clientY,ix=sticker.x,iy=sticker.y;const move=ev=>{sticker.x=Math.max(0,Math.min(100,ix+(ev.clientX-sx)/rect.width*100));sticker.y=Math.max(0,Math.min(100,iy+(ev.clientY-sy)/rect.height*100));element.style.left=sticker.x+'%';element.style.top=sticker.y+'%';};const up=()=>{element.removeEventListener('pointermove',move);element.removeEventListener('pointerup',up);element.removeEventListener('pointercancel',up);};element.addEventListener('pointermove',move);element.addEventListener('pointerup',up);element.addEventListener('pointercancel',up);});}
   function makeVideoStickerResizable(handle,element,sticker){handle.addEventListener('pointerdown',event=>{event.preventDefault();event.stopPropagation();handle.setPointerCapture(event.pointerId);const sx=event.clientX,sy=event.clientY,start=sticker.size;const move=ev=>{sticker.size=Math.max(5,Math.min(16,start+((ev.clientX-sx)+(ev.clientY-sy))/18));element.style.fontSize=`${sticker.size}cqw`;};const up=()=>{handle.removeEventListener('pointermove',move);handle.removeEventListener('pointerup',up);handle.removeEventListener('pointercancel',up);};handle.addEventListener('pointermove',move);handle.addEventListener('pointerup',up);handle.addEventListener('pointercancel',up);});}
-  $('#openVideoStudio').addEventListener('click',()=>{
-    videoConfig.title=state.occasion==='Birthday'?'Happy Birthday':(state.cover||occasionDefaults[state.occasion]?.[0]||'A little celebration');videoConfig.message=state.message||videoConfig.message;videoConfig.signature=state.from||videoConfig.signature;
-    $('#videoTitleInput').value=videoConfig.title;$('#videoMessageInput').value=videoConfig.message;$('#videoSignatureInput').value=videoConfig.signature;$('#videoFontInput').value=videoConfig.font;$('#videoThemeInput').value=videoConfig.theme;
-    updateVideoLayout();$('#videoStudio').showModal();
-  });
-  $('#closeVideoStudio').addEventListener('click',()=>$('#videoStudio').close());
+  videoConfig.title=state.occasion==='Birthday'?'Happy Birthday':(state.cover||occasionDefaults[state.occasion]?.[0]||'A little celebration');videoConfig.message=state.message||videoConfig.message;videoConfig.signature=state.from||videoConfig.signature;
+  $('#videoTitleInput').value=videoConfig.title;$('#videoMessageInput').value=videoConfig.message;$('#videoSignatureInput').value=videoConfig.signature;$('#videoFontInput').value=videoConfig.font;$('#videoThemeInput').value=videoConfig.theme;
+  updateVideoLayout();
   [['videoTitleInput','title'],['videoMessageInput','message'],['videoSignatureInput','signature']].forEach(([id,key])=>$('#'+id).addEventListener('input',event=>{videoConfig[key]=event.target.value;updateVideoLayout();}));
   $('#videoFontInput').addEventListener('change',event=>{videoConfig.font=event.target.value;updateVideoLayout();});$('#videoThemeInput').addEventListener('change',event=>{videoConfig.theme=event.target.value;updateVideoLayout();});
   const videoStickers=['🎂','🎈','✨','🎉','💖','🌟','🦋','🌸','🎁','💐','♡','✦'];
